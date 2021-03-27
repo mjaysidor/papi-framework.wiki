@@ -1,1 +1,1 @@
-todo: doc
+Papi automatically creates OpenAPI documentation for resource & many to many relation endpoints created via any controllers extending RESTController (ex. extensions of ResourceController or ManyToManyController) based on values provided in APIResponsesDocConfig & DocumentationConfig. On each boot of application ("php papi.php start") OpenAPI documentation file is generated in root/doc directory.
