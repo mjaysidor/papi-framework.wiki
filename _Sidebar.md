@@ -12,7 +12,7 @@
 * [JWT Auth][jwt]
 * [App instance][app]
 
-[start]: https://github.com/mjaysidor/papi-skeleton/wiki/Getting-started
+[start]: https://github.com/mjaysidor/papi-skeleton/wiki
 [resources]: https://github.com/mjaysidor/papi-skeleton/wiki/Resources
 [relations]: https://github.com/mjaysidor/papi-skeleton/wiki/Relations
 [migrations]: https://github.com/mjaysidor/papi-skeleton/wiki/Migrations
