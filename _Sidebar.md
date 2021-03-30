@@ -6,6 +6,7 @@
 * [Migrations][migrations]
 * [Config][config]
 * [Controllers][controllers]
+* [Pre-execution body modfiers][modifiers]
 * [CLI Commands][cli]
 * [Documentation][doc]
 * [Environment variables][env]
@@ -24,3 +25,4 @@
 [doc]: https://github.com/mjaysidor/papi-skeleton/wiki/Documentation
 [env]: https://github.com/mjaysidor/papi-skeleton/wiki/Environment-variables
 [jwt]: https://github.com/mjaysidor/papi-skeleton/wiki/JWT-Auth
+[modifiers]: https://github.com/mjaysidor/papi-skeleton/wiki/Pre-execution-body-modifiers
