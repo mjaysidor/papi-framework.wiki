@@ -110,3 +110,6 @@ class MainController extends Controller
     }
 }
 ```
+
+### Handlers:
+Controllers come with ResourceCRUDHandler and ManyToManyHandler classes, which handle CRUD operations on resources & many-to-many relations. They, respectively, contain following methods: create/delete/update/getById/getCollection and createRelation, deleteRelation, getRelation.
