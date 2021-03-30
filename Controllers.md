@@ -1,1 +1,112 @@
-asdasd
+## What, how & why:
+In Papi endpoints are managed and defined via use of controllers.  
+There are 3 controller types:
+* Controller - a plain controller, handles custom endpoints
+* ResourceController - handles resource endpoints
+* ManyToManyController - handles many to many relation endpoints  
+
+Resource & ManyToMany Controllers are automatically created upon resource creation (make:resource command).  
+To create plain controller you can use **"make:controller" command**.  
+Controllers can also be created by creating classes extending Controller/ResourceController/ManyToManyController classes.
+
+Each controller contains init() method, which adds endpoints via $this->post/get/getById/delete/put() methods. Additionally, Resource/ManyToMany Controllers contain getResource() method, which returns instance of related resource.  
+### Examples:
+* ResourceController
+```
+class CommentController extends ResourceController
+{
+    public function getResource(): Comment
+    {
+        return new Comment();
+    }
+
+    public function init(): void
+    {
+        $this->post(
+            function (Request $request) {
+                return ResourceCRUDHandler::create($this->resource, $request);
+            }
+        );
+
+        $this->put(
+            function (Request $request, $id) {
+                return ResourceCRUDHandler::update($this->resource, $id, $request);
+            }
+        );
+
+        $this->delete(
+            function (Request $request, $id) {
+                return ResourceCRUDHandler::delete($this->resource, $id);
+            }
+        );
+
+        $this->getById(
+            function (Request $request, $id) {
+                return ResourceCRUDHandler::getById($this->resource, $id);
+            }
+        );
+
+        $this->get(
+            function (Request $request) {
+                return ResourceCRUDHandler::getCollection($this->resource, $request);
+            }
+        );
+    }
+}
+```
+
+* ManyToManyController
+```
+class CommentPostController extends ManyToManyController
+{
+    protected function getResource(): ManyToMany
+    {
+        return new ManyToMany(Comment::class, Post::class);
+    }
+
+    public function init(): void
+    {
+        $this->post(
+            function (Request $request) {
+                return ManyToManyHandler::createRelation($this->relation, $request);
+            }
+        );
+
+        $this->delete(
+            function (Request $request, $rootResourceId, $relatedResourceId) {
+                return ManyToManyHandler::deleteRelation($this->relation, $rootResourceId, $relatedResourceId);
+            }
+        );
+
+        $this->get(
+            function (Request $request) {
+                return ManyToManyHandler::getRelation($this->relation, $request);
+            }
+        );
+    }
+}
+```
+
+
+* Controller (plain)
+```
+class MainController extends Controller
+{
+    public function init(): void
+    {
+        $this->get(
+            "/",
+            function (Request $request) {
+                return new JsonResponse(201, ['Welcome to papi!']);
+            }
+        );
+
+        $this->post(
+            "/",
+            function (Request $request) {
+                return new OKResponse();
+            }
+        );
+    }
+}
+```
