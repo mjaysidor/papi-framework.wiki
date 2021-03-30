@@ -1,5 +1,7 @@
 # Welcome to Papi framework!
 
+**WARNING: Papi is an experimental project. It is still in early stages of development and has not been battle-tested in a production environment. At this stage nothing is guaranteed to work 100% properly. In the near future there will probably be some fixes, tweaks and changes to be made.**
+ 
 Papi is a framework designed to help developers implement performant PHP APIs both easily and quickly. It is a minimalistic framework focused on performance and ease of use. 
 
 ### What it provides:
