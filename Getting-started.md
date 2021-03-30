@@ -13,6 +13,10 @@ Papi is a framework designed to help developers implement performant PHP APIs bo
 
 * **Endpoint Validation System** - you can set up different validation rules for PUT/POST requests in resource classes by choosing from available validators (ex. MinLength, NotBlank, Email, Url, Regex, etc.). Need custom validation? Easy - just create a class extending AbstractValidator & fill out 2 methods - isValid($data):bool and getErrorMessage():string. Now you can use your validators the same way you would use the built-in ones.
 
+* **Postgres database wrapper** - no need to write SQLs - Papi provides a module covering all the basic db operations (including query escaping to prevent SQL injections)
+
+* **Custom database query result cache** - no more complicated Redis implementations - you can choose to store results for SELECT queries in our custom app cache mechanism. After testing the framework with our cache mechanism - at least for small result sets - it was much faster (about 5 times!)! **(WARNING: WE ARE NOT CLAIMING THAT OUR CACHE IS UNIVERSALLY FASTER THAN REDIS, AS WE HAVE NOT CARRIED OUT ANY EXTENSIVE RESEARCH)**. With that said - **it is damn fast**.
+
 * **Cursor & Offset Pagination System** - Papi automatically paginates resource-GET-collection endpoints. If possible - cursor pagination is used for better performance, in other requests offset pagination is applied. Of course, you can easily disable pagination on any given endpoint. 
 
 * **JWT Authentication System** - provides JWT generation, user verification, validating JWTs, etc.. Payload validation & user verification are fully customizable, with built in database-user based authentication.
