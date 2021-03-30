@@ -10,6 +10,11 @@ To create plain controller you can use **"make:controller" command**.
 Controllers can also be created by creating classes extending Controller/ResourceController/ManyToManyController classes.
 
 Each controller contains init() method, which adds endpoints via $this->post/get/getById/delete/put() methods. Additionally, Resource/ManyToMany Controllers contain getResource() method, which returns instance of related resource.  
+
+### Handlers:
+Controllers come with ResourceCRUDHandler and ManyToManyHandler classes, which handle CRUD operations on resources & many-to-many relations. They, respectively, contain following methods: create/delete/update/getById/getCollection and createRelation, deleteRelation, getRelation.
+
+
 ### Examples:
 * ResourceController
 ```
@@ -110,6 +115,3 @@ class MainController extends Controller
     }
 }
 ```
-
-### Handlers:
-Controllers come with ResourceCRUDHandler and ManyToManyHandler classes, which handle CRUD operations on resources & many-to-many relations. They, respectively, contain following methods: create/delete/update/getById/getCollection and createRelation, deleteRelation, getRelation.
