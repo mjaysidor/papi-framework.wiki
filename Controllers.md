@@ -27,6 +27,14 @@ class CommentController extends ResourceController
 
     public function init(): void
     {
+        // adding endpoints......
+    }
+}
+```
+**if you do not need customizable CRUD endpoints in resource controller, you can just call $this->standardCrud(), then, instead of doing:**
+```
+    public function init(): void
+    {
         $this->post(
             function (Request $request) {
                 return ResourceCRUDHandler::create($this->resource, $request);
@@ -57,7 +65,13 @@ class CommentController extends ResourceController
             }
         );
     }
-}
+```  
+you can just do this:  
+```
+    public function init(): void
+    {
+        $this->standardCRUD();
+    }
 ```
 
 * ManyToManyController
@@ -71,23 +85,27 @@ class CommentPostController extends ManyToManyController
 
     public function init(): void
     {
-        $this->post(
-            function (Request $request) {
-                return ManyToManyHandler::createRelation($this->relation, $request);
-            }
-        );
+        $this->standardCRUD();
 
-        $this->delete(
-            function (Request $request, $rootResourceId, $relatedResourceId) {
-                return ManyToManyHandler::deleteRelation($this->relation, $rootResourceId, $relatedResourceId);
-            }
-        );
+//        or, if you need customizable endpoints:
 
-        $this->get(
-            function (Request $request) {
-                return ManyToManyHandler::getRelation($this->relation, $request);
-            }
-        );
+//        $this->post(
+//            function (Request $request) {
+//                return ManyToManyHandler::createRelation($this->relation, $request);
+//            }
+//        );
+//
+//        $this->delete(
+//            function (Request $request, $rootResourceId, $relatedResourceId) {
+//                return ManyToManyHandler::deleteRelation($this->relation, $rootResourceId, $relatedResourceId);
+//            }
+//        );
+//
+//        $this->get(
+//            function (Request $request) {
+//                return ManyToManyHandler::getRelation($this->relation, $request);
+//            }
+//        );
     }
 }
 ```
