@@ -6,6 +6,7 @@
 * [Migrations][migrations]
 * [Config][config]
 * [Controllers][controllers]
+* [Caching query results][cache]
 * [Pre-execution body modfiers][modifiers]
 * [CLI Commands][cli]
 * [Documentation][doc]
@@ -26,3 +27,4 @@
 [env]: https://github.com/mjaysidor/papi-framework/wiki/Environment-variables
 [jwt]: https://github.com/mjaysidor/papi-framework/wiki/JWT-Auth
 [modifiers]: https://github.com/mjaysidor/papi-framework/wiki/Pre-execution-body-modifiers
+[cache]: https://github.com/mjaysidor/papi-framework/wiki/Caching-query-results
