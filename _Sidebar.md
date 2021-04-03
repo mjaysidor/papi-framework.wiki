@@ -7,6 +7,7 @@
 * [Config][config]
 * [Controllers][controllers]
 * [Caching query results][cache]
+* [Custom endpoints][custom_endpoints]
 * [Pre-execution body modfiers][modifiers]
 * [CLI Commands][cli]
 * [Documentation][doc]
@@ -28,3 +29,4 @@
 [jwt]: https://github.com/mjaysidor/papi-framework/wiki/JWT-Auth
 [modifiers]: https://github.com/mjaysidor/papi-framework/wiki/Pre-execution-body-modifiers
 [cache]: https://github.com/mjaysidor/papi-framework/wiki/Caching-query-results
+[custom_endpoints]: https://github.com/mjaysidor/papi-framework/wiki/Custom-endpoints
