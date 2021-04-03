@@ -7,7 +7,7 @@
 * [Config][config]
 * [Controllers][controllers]
 * [Caching query results][cache]
-* [Custom endpoints][custom_endpoints]
+* [Custom endpoints & db handling][custom_endpoints]
 * [Pre-execution body modfiers][modifiers]
 * [CLI Commands][cli]
 * [Documentation][doc]
