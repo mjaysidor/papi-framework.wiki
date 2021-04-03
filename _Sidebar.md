@@ -29,4 +29,4 @@
 [jwt]: https://github.com/mjaysidor/papi-framework/wiki/JWT-Auth
 [modifiers]: https://github.com/mjaysidor/papi-framework/wiki/Pre-execution-body-modifiers
 [cache]: https://github.com/mjaysidor/papi-framework/wiki/Caching-query-results
-[custom_endpoints]: https://github.com/mjaysidor/papi-framework/wiki/Custom-endpoints
+[custom_endpoints]: https://github.com/mjaysidor/papi-framework/wiki/Custom-endpoints-&-database-handling
