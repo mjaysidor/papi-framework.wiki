@@ -34,8 +34,10 @@ needed, given the early stage of the development process.**
 
 * **Automatic error logging** - all the errors are logged in /var/log/error.log log file
 
-
-### To get started, visit: https://github.com/mjaysidor/papi-framework/wiki
+### To create a project use:
+```
+composer create-project mjaysidor/papi-framework your_project_name
+```
 
 [resources]: https://github.com/mjaysidor/papi-framework/wiki/Resources
 [migrations]: https://github.com/mjaysidor/papi-framework/wiki/Migrations
